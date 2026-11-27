@@ -1,0 +1,153 @@
+// FILE 1: res/values/colors.xml
+
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="facebook_blue">#1877F2</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="gray">#808080</color>
+    <color name="light_gray">#F0F2F5</color>
+    <color name="green">#42B72A</color>
+</resources>
+
+
+// FILE 2: res/values/dimens.xml
+
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="page_padding">20dp</dimen>
+    <dimen name="field_height">50dp</dimen>
+    <dimen name="field_margin">10dp</dimen>
+    <dimen name="button_height">50dp</dimen>
+    <dimen name="title_size">40sp</dimen>
+    <dimen name="text_size">16sp</dimen>
+</resources>
+
+
+// FILE 3: res/values/styles.xml
+
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="LoginEditText">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/field_height</item>
+        <item name="android:layout_marginTop">@dimen/field_margin</item>
+        <item name="android:padding">12dp</item>
+        <item name="android:textSize">@dimen/text_size</item>
+        <item name="android:backgroundTint">@color/gray</item>
+    </style>
+
+    <style name="LoginButton">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/button_height</item>
+        <item name="android:layout_marginTop">15dp</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:backgroundTint">@color/facebook_blue</item>
+    </style>
+
+</resources>
+
+
+// FILE 4: res/layout/activity_main.xml
+
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/light_gray"
+    android:padding="@dimen/page_padding">
+
+    <TextView
+        android:id="@+id/txtFacebook"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="facebook"
+        android:textSize="@dimen/title_size"
+        android:textStyle="bold"
+        android:textColor="@color/facebook_blue"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="70dp" />
+
+    <EditText
+        android:id="@+id/edtEmail"
+        style="@style/LoginEditText"
+        android:layout_below="@id/txtFacebook"
+        android:hint="Email or Phone Number"
+        android:inputType="textEmailAddress" />
+
+    <EditText
+        android:id="@+id/edtPassword"
+        style="@style/LoginEditText"
+        android:layout_below="@id/edtEmail"
+        android:hint="Password"
+        android:inputType="textPassword" />
+
+    <Button
+        android:id="@+id/btnLogin"
+        style="@style/LoginButton"
+        android:layout_below="@id/edtPassword"
+        android:text="Log In" />
+
+    <TextView
+        android:id="@+id/txtForgot"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/btnLogin"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="20dp"
+        android:text="Forgot Password?"
+        android:textColor="@color/facebook_blue"
+        android:textSize="16sp" />
+
+    <Button
+        android:id="@+id/btnCreate"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:text="Create New Account"
+        android:textColor="@color/white"
+        android:backgroundTint="@color/green" />
+
+</RelativeLayout>
+
+
+// FILE 5: MainActivity.java
+
+package com.example.facebooklogin;
+
+import android.os.Bundle;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+public class MainActivity extends AppCompatActivity {
+
+    EditText edtEmail, edtPassword;
+    Button btnLogin, btnCreate;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        edtEmail = findViewById(R.id.edtEmail);
+        edtPassword = findViewById(R.id.edtPassword);
+        btnLogin = findViewById(R.id.btnLogin);
+        btnCreate = findViewById(R.id.btnCreate);
+
+        btnLogin.setOnClickListener(v -> {
+            Toast.makeText(this, "Login Clicked",
+                    Toast.LENGTH_SHORT).show();
+        });
+
+        btnCreate.setOnClickListener(v -> {
+            Toast.makeText(this, "Create Account Clicked",
+                    Toast.LENGTH_SHORT).show();
+        });
+    }
+}
