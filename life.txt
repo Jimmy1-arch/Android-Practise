@@ -1,0 +1,111 @@
+====================================================
+FILE 1: activity_life_cycle.xml
+LOCATION: res/layout/activity_life_cycle.xml
+====================================================
+
+<?xml version="1.0" encoding="utf-8"?>
+
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center"
+    android:orientation="vertical"
+    tools:context=".Activity_LifeCycle">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Activity Lifecycle Demo"
+        android:textSize="24sp" />
+
+</LinearLayout>
+
+
+====================================================
+FILE 2: Activity_LifeCycle.java
+LOCATION: java/com/example/myapplication/Activity_LifeCycle.java
+====================================================
+
+package com.example.myapplication;
+
+import android.os.Bundle;
+import android.util.Log;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+public class Activity_LifeCycle extends AppCompatActivity {
+
+    private void show(String msg) {
+
+        Toast.makeText(this, msg, Toast.LENGTH_SHORT).show();
+
+        Log.d("Lifecycle", msg);
+    }
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+
+        super.onCreate(savedInstanceState);
+
+        setContentView(R.layout.activity_life_cycle);
+
+        show("onCreate()");
+    }
+
+    @Override
+    protected void onStart() {
+
+        super.onStart();
+
+        show("onStart()");
+    }
+
+    @Override
+    protected void onResume() {
+
+        super.onResume();
+
+        show("onResume()");
+    }
+
+    @Override
+    protected void onPause() {
+
+        super.onPause();
+
+        show("onPause()");
+    }
+
+    @Override
+    protected void onStop() {
+
+        super.onStop();
+
+        show("onStop()");
+    }
+
+    @Override
+    protected void onRestart() {
+
+        super.onRestart();
+
+        show("onRestart()");
+    }
+
+    @Override
+    protected void onDestroy() {
+
+        super.onDestroy();
+
+        show("onDestroy()");
+    }
+}
+
+
+====================================================
+END OF PROGRAM
+====================================================

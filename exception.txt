@@ -1,0 +1,117 @@
+====================================================
+FILE 1: activity_main.xml
+LOCATION: res/layout/activity_main.xml
+====================================================
+
+<?xml version="1.0" encoding="utf-8"?>
+
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <EditText
+        android:id="@+id/num1"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Enter first number"
+        android:inputType="numberDecimal|numberSigned" />
+
+    <EditText
+        android:id="@+id/num2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Enter second number"
+        android:inputType="numberDecimal|numberSigned" />
+
+    <Button
+        android:id="@+id/divideButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Divide" />
+
+</LinearLayout>
+
+
+====================================================
+FILE 2: MainActivity.java
+LOCATION: java/com/example/myapplication/MainActivity.java
+====================================================
+
+package com.example.myapplication;
+
+import android.os.Bundle;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+public class MainActivity extends AppCompatActivity {
+
+    EditText num1, num2;
+    Button divideButton;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        num1 = findViewById(R.id.num1);
+        num2 = findViewById(R.id.num2);
+        divideButton = findViewById(R.id.divideButton);
+
+        divideButton.setOnClickListener(v -> {
+
+            try {
+
+                double a = Double.parseDouble(
+                    num1.getText().toString().trim()
+                );
+
+                double b = Double.parseDouble(
+                    num2.getText().toString().trim()
+                );
+
+                if (b == 0) {
+                    throw new ArithmeticException("Division by zero");
+                }
+
+                double result = a / b;
+
+                Toast.makeText(
+                    MainActivity.this,
+                    "Result: " + result,
+                    Toast.LENGTH_LONG
+                ).show();
+
+            }
+            catch (NumberFormatException e) {
+
+                Toast.makeText(
+                    MainActivity.this,
+                    "Please enter valid numbers.",
+                    Toast.LENGTH_SHORT
+                ).show();
+
+            }
+            catch (ArithmeticException e) {
+
+                Toast.makeText(
+                    MainActivity.this,
+                    "Cannot divide by zero.",
+                    Toast.LENGTH_SHORT
+                ).show();
+
+            }
+
+        });
+    }
+}
+
+
+====================================================
+END OF PROGRAM
+====================================================

@@ -1,0 +1,157 @@
+====================================================
+FILE 1: activity_main.xml
+LOCATION: res/layout/activity_main.xml
+====================================================
+
+<?xml version="1.0" encoding="utf-8"?>
+
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <EditText
+        android:id="@+id/edtNum1"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="55dp"
+        android:hint="Enter First Number"
+        android:inputType="numberDecimal|numberSigned" />
+
+    <EditText
+        android:id="@+id/edtNum2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Enter Second Number"
+        android:inputType="numberDecimal|numberSigned" />
+
+    <TextView
+        android:id="@+id/txtResult"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Result"
+        android:textSize="22sp"
+        android:gravity="center"
+        android:padding="20dp" />
+
+    <GridLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:columnCount="2">
+
+        <Button
+            android:id="@+id/btnAdd"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_columnWeight="1"
+            android:text="+" />
+
+        <Button
+            android:id="@+id/btnSub"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_columnWeight="1"
+            android:text="-" />
+
+        <Button
+            android:id="@+id/btnMul"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_columnWeight="1"
+            android:text="×" />
+
+        <Button
+            android:id="@+id/btnDiv"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_columnWeight="1"
+            android:text="÷" />
+
+    </GridLayout>
+
+</LinearLayout>
+
+
+====================================================
+FILE 2: MainActivity.java
+LOCATION: java/com/example/lb2prgm2/MainActivity.java
+====================================================
+
+package com.example.lb2prgm2;
+
+import android.os.Bundle;
+import android.widget.EditText;
+import android.widget.TextView;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+public class MainActivity extends AppCompatActivity {
+
+    EditText edtNum1, edtNum2;
+    TextView txtResult;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        edtNum1 = findViewById(R.id.edtNum1);
+        edtNum2 = findViewById(R.id.edtNum2);
+        txtResult = findViewById(R.id.txtResult);
+
+        findViewById(R.id.btnAdd).setOnClickListener(v -> calculate('+'));
+
+        findViewById(R.id.btnSub).setOnClickListener(v -> calculate('-'));
+
+        findViewById(R.id.btnMul).setOnClickListener(v -> calculate('*'));
+
+        findViewById(R.id.btnDiv).setOnClickListener(v -> calculate('/'));
+    }
+
+    void calculate(char operator) {
+
+        if (edtNum1.getText().toString().isEmpty() ||
+            edtNum2.getText().toString().isEmpty()) {
+
+            txtResult.setText("Enter both numbers");
+            return;
+        }
+
+        double num1 = Double.parseDouble(edtNum1.getText().toString());
+        double num2 = Double.parseDouble(edtNum2.getText().toString());
+
+        double result = 0;
+
+        switch (operator) {
+
+            case '+':
+                result = num1 + num2;
+                break;
+
+            case '-':
+                result = num1 - num2;
+                break;
+
+            case '*':
+                result = num1 * num2;
+                break;
+
+            case '/':
+                if (num2 == 0) {
+                    txtResult.setText("Cannot divide by zero");
+                    return;
+                }
+
+                result = num1 / num2;
+                break;
+        }
+
+        txtResult.setText("Result: " + result);
+    }
+}
+
+
+====================================================
+END OF PROGRAM
+====================================================

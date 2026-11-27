@@ -1,0 +1,135 @@
+====================================================
+FILE 1: activity_validation_form.xml
+LOCATION: res/layout/activity_validation_form.xml
+====================================================
+
+<?xml version="1.0" encoding="utf-8"?>
+
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <EditText
+        android:id="@+id/name"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Name" />
+
+    <EditText
+        android:id="@+id/email"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Email"
+        android:inputType="textEmailAddress" />
+
+    <EditText
+        android:id="@+id/mobile"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Mobile"
+        android:inputType="phone" />
+
+    <EditText
+        android:id="@+id/password"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Password"
+        android:inputType="textPassword" />
+
+    <EditText
+        android:id="@+id/age"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Age"
+        android:inputType="number" />
+
+    <Button
+        android:id="@+id/submit"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Submit" />
+
+</LinearLayout>
+
+
+====================================================
+FILE 2: ValidationForm.java
+LOCATION: java/com/example/myapplication/ValidationForm.java
+====================================================
+
+package com.example.myapplication;
+
+import android.os.Bundle;
+import android.util.Patterns;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+public class ValidationForm extends AppCompatActivity {
+
+    EditText name, email, mobile, password, age;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_validation_form);
+
+        name = findViewById(R.id.name);
+        email = findViewById(R.id.email);
+        mobile = findViewById(R.id.mobile);
+        password = findViewById(R.id.password);
+        age = findViewById(R.id.age);
+
+        Button submit = findViewById(R.id.submit);
+
+        submit.setOnClickListener(v -> {
+
+            if (name.getText().toString().trim().isEmpty()) {
+
+                name.setError("Enter Name");
+
+            }
+
+            else if (!Patterns.EMAIL_ADDRESS.matcher(
+                    email.getText().toString().trim()).matches()) {
+
+                email.setError("Invalid Email");
+
+            }
+
+            else if (mobile.getText().toString().trim().length() != 10) {
+
+                mobile.setError("Invalid Mobile");
+
+            }
+
+            else if (password.getText().toString().length() < 6) {
+
+                password.setError("Password must contain 6 characters");
+
+            }
+
+            else {
+
+                Toast.makeText(
+                    this,
+                    "Validation Successful",
+                    Toast.LENGTH_SHORT
+                ).show();
+
+            }
+
+        });
+    }
+}
+
+
+====================================================
+END OF PROGRAM
+====================================================
