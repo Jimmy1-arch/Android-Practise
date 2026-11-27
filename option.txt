@@ -1,0 +1,274 @@
+// ======================================================
+// FILE 1: app/src/main/res/values/themes.xml
+// ======================================================
+
+<resources>
+    <style name="Theme.Option"
+        parent="Theme.AppCompat.Light.DarkActionBar">
+    </style>
+</resources>
+
+
+// ======================================================
+// FILE 2: app/src/main/res/menu/main_menu.xml
+// ======================================================
+
+<?xml version="1.0" encoding="utf-8"?>
+
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/menu_home"
+        android:title="Home"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/menu_student"
+        android:title="Student Details"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/menu_about"
+        android:title="About"
+        app:showAsAction="never" />
+
+</menu>
+
+
+// ======================================================
+// FILE 3: app/src/main/res/layout/activity_main.xml
+// ======================================================
+
+<?xml version="1.0" encoding="utf-8"?>
+
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center"
+    android:orientation="vertical">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="HOME"
+        android:textSize="28sp"
+        android:textStyle="bold" />
+
+</LinearLayout>
+
+
+// ======================================================
+// FILE 4: app/src/main/res/layout/activity_student_details.xml
+// ======================================================
+
+<?xml version="1.0" encoding="utf-8"?>
+
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center"
+    android:orientation="vertical">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Student Details"
+        android:textSize="28sp"
+        android:textStyle="bold" />
+
+</LinearLayout>
+
+
+// ======================================================
+// FILE 5: app/src/main/res/layout/activity_about.xml
+// ======================================================
+
+<?xml version="1.0" encoding="utf-8"?>
+
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center"
+    android:orientation="vertical">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="About Application"
+        android:textSize="28sp"
+        android:textStyle="bold" />
+
+</LinearLayout>
+
+
+// ======================================================
+// FILE 6: BaseMenuActivity.java
+// ======================================================
+
+package com.example.option;
+
+import android.content.Intent;
+import android.view.Menu;
+import android.view.MenuItem;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+public class BaseMenuActivity extends AppCompatActivity {
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+
+        getMenuInflater().inflate(R.menu.main_menu, menu);
+
+        return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+
+        int id = item.getItemId();
+
+        if (id == R.id.menu_home) {
+
+            Intent intent = new Intent(this, MainActivity.class);
+            startActivity(intent);
+
+            return true;
+        }
+
+        else if (id == R.id.menu_student) {
+
+            Intent intent = new Intent(this, StudentDetailsActivity.class);
+            startActivity(intent);
+
+            return true;
+        }
+
+        else if (id == R.id.menu_about) {
+
+            Intent intent = new Intent(this, AboutActivity.class);
+            startActivity(intent);
+
+            return true;
+        }
+
+        return super.onOptionsItemSelected(item);
+    }
+}
+
+
+// ======================================================
+// FILE 7: MainActivity.java
+// ======================================================
+
+package com.example.option;
+
+import android.os.Bundle;
+
+public class MainActivity extends BaseMenuActivity {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+
+        super.onCreate(savedInstanceState);
+
+        setTitle("MainMenu");
+
+        setContentView(R.layout.activity_main);
+    }
+}
+
+
+// ======================================================
+// FILE 8: StudentDetailsActivity.java
+// ======================================================
+
+package com.example.option;
+
+import android.os.Bundle;
+
+public class StudentDetailsActivity extends BaseMenuActivity {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+
+        super.onCreate(savedInstanceState);
+
+        setTitle("MainMenu");
+
+        setContentView(R.layout.activity_student_details);
+    }
+}
+
+
+// ======================================================
+// FILE 9: AboutActivity.java
+// ======================================================
+
+package com.example.option;
+
+import android.os.Bundle;
+
+public class AboutActivity extends BaseMenuActivity {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+
+        super.onCreate(savedInstanceState);
+
+        setTitle("MainMenu");
+
+        setContentView(R.layout.activity_about);
+    }
+}
+
+
+// ======================================================
+// FILE 10: app/src/main/AndroidManifest.xml
+// ======================================================
+
+<?xml version="1.0" encoding="utf-8"?>
+
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application
+        android:allowBackup="true"
+        android:label="MainMenu"
+        android:theme="@style/Theme.Option">
+
+        <activity
+            android:name=".AboutActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".StudentDetailsActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+        </activity>
+
+    </application>
+
+</manifest>
+
+
+// ======================================================
+// FILE 11: app/build.gradle
+// ======================================================
+
+// Add this inside the dependencies { } section:
+
+implementation 'androidx.appcompat:appcompat:1.7.0'
