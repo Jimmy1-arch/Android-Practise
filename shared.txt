@@ -1,0 +1,133 @@
+----- activity_main.xml -----
+
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Student Registration"
+        android:textSize="24sp" />
+
+    <EditText
+        android:id="@+id/name"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Enter Name" />
+
+    <EditText
+        android:id="@+id/course"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Enter Course" />
+
+    <Button
+        android:id="@+id/submit"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Register" />
+
+</LinearLayout>
+
+----- MainActivity.java -----
+
+package com.example.stuentregistation6lab;
+
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.os.Bundle;
+import android.widget.Button;
+import android.widget.EditText;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+public class MainActivity extends AppCompatActivity {
+
+    EditText name, course;
+    Button submit;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        name = findViewById(R.id.name);
+        course = findViewById(R.id.course);
+        submit = findViewById(R.id.submit);
+
+        submit.setOnClickListener(v -> {
+
+            String n = name.getText().toString();
+            String c = course.getText().toString();
+
+            SharedPreferences sp = getSharedPreferences("StudentData", MODE_PRIVATE);
+
+            SharedPreferences.Editor editor = sp.edit();
+
+            editor.putString("name", n);
+            editor.putString("course", c);
+            editor.apply();
+
+            Intent i = new Intent(MainActivity.this, SecondActivity.class);
+            startActivity(i);
+        });
+    }
+}
+
+
+----- activity_second_activity.xml -----
+
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <TextView
+        android:id="@+id/display"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="22sp" />
+
+</LinearLayout>
+
+
+----- SecondActivity.java -----
+
+package com.example.stuentregistation6lab;
+
+import android.content.SharedPreferences;
+import android.os.Bundle;
+import android.widget.TextView;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+public class SecondActivity extends AppCompatActivity {
+
+    TextView display;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_second_activity);
+
+        display = findViewById(R.id.display);
+
+        SharedPreferences sp = getSharedPreferences("StudentData", MODE_PRIVATE);
+
+        String n = sp.getString("name", "");
+        String c = sp.getString("course", "");
+
+        display.setText("Name: " + n + "\nCourse: " + c);
+    }
+}
+
+
+----- AndroidManifest.xml (Inside <application>) -----
+
+<activity android:name=".SecondActivity" />

@@ -1,0 +1,143 @@
+----- activity_main.xml -----
+
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <EditText
+        android:id="@+id/etName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Enter Student Name" />
+
+    <EditText
+        android:id="@+id/etCourse"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Enter Course" />
+
+    <Button
+        android:id="@+id/btnInsert"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="INSERT" />
+
+    <Button
+        android:id="@+id/btnSelect"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="SELECT" />
+
+    <TextView
+        android:id="@+id/tvResult"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="18sp"
+        android:padding="10dp" />
+
+</LinearLayout>
+
+
+----- MainActivity.java -----
+
+package com.example.sql1;
+
+import android.os.Bundle;
+import android.database.Cursor;
+import android.database.sqlite.*;
+import android.content.ContentValues;
+import android.widget.*;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+public class MainActivity extends AppCompatActivity {
+
+    EditText etName, etCourse;
+    TextView tvResult;
+    Button btnInsert, btnSelect;
+    SQLiteDatabase db;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        etName = findViewById(R.id.etName);
+        etCourse = findViewById(R.id.etCourse);
+        tvResult = findViewById(R.id.tvResult);
+
+        btnInsert = findViewById(R.id.btnInsert);
+        btnSelect = findViewById(R.id.btnSelect);
+
+        db = new DBHelper().getWritableDatabase();
+
+        // INSERT
+        btnInsert.setOnClickListener(v -> {
+
+            ContentValues cv = new ContentValues();
+
+            cv.put("name", etName.getText().toString());
+            cv.put("course", etCourse.getText().toString());
+
+            if (db.insert("Student", null, cv) != -1) {
+
+                Toast.makeText(this, "Inserted Successfully",
+                        Toast.LENGTH_SHORT).show();
+
+                etName.setText("");
+                etCourse.setText("");
+
+            } else {
+
+                Toast.makeText(this, "Insertion Failed",
+                        Toast.LENGTH_SHORT).show();
+            }
+        });
+
+        // SELECT
+        btnSelect.setOnClickListener(v -> {
+
+            Cursor c = db.rawQuery("SELECT * FROM Student", null);
+
+            StringBuilder s = new StringBuilder();
+
+            while (c.moveToNext()) {
+
+                s.append("ID: ").append(c.getInt(0))
+                        .append("\nName: ").append(c.getString(1))
+                        .append("\nCourse: ").append(c.getString(2))
+                        .append("\n\n");
+            }
+
+            tvResult.setText(
+                    s.length() == 0 ? "No Records Found" : s.toString()
+            );
+
+            c.close();
+        });
+    }
+
+    // DATABASE HELPER
+    class DBHelper extends SQLiteOpenHelper {
+
+        DBHelper() {
+            super(MainActivity.this, "StudentDB", null, 1);
+        }
+
+        @Override
+        public void onCreate(SQLiteDatabase db) {
+
+            db.execSQL("CREATE TABLE Student(id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, course TEXT)");
+        }
+
+        @Override
+        public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+
+            db.execSQL("DROP TABLE IF EXISTS Student");
+            onCreate(db);
+        }
+    }
+}

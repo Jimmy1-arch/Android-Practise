@@ -1,0 +1,134 @@
+----- activity_main.xml -----
+
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <EditText
+        android:id="@+id/stdName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Enter Student Name" />
+
+    <EditText
+        android:id="@+id/stdRoll"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Enter Roll Number"
+        android:inputType="number" />
+
+    <EditText
+        android:id="@+id/stdCourse"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Enter Course" />
+
+    <Button
+        android:id="@+id/btnSubmit"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Submit" />
+
+</LinearLayout>
+
+
+----- MainActivity.java -----
+
+package com.example.explicithandling;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.widget.Button;
+import android.widget.EditText;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+public class MainActivity extends AppCompatActivity {
+
+    EditText stdName, stdRoll, stdCourse;
+    Button btnSubmit;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        stdName = findViewById(R.id.stdName);
+        stdRoll = findViewById(R.id.stdRoll);
+        stdCourse = findViewById(R.id.stdCourse);
+        btnSubmit = findViewById(R.id.btnSubmit);
+
+        btnSubmit.setOnClickListener(v -> {
+
+            String name = stdName.getText().toString();
+            String roll = stdRoll.getText().toString();
+            String course = stdCourse.getText().toString();
+
+            Intent intent = new Intent(MainActivity.this, SecondActivity.class);
+
+            intent.putExtra("name", name);
+            intent.putExtra("roll", roll);
+            intent.putExtra("course", course);
+
+            startActivity(intent);
+        });
+    }
+}
+
+
+----- activity_second.xml -----
+
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <TextView
+        android:id="@+id/tvDetails"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="20sp" />
+
+</LinearLayout>
+
+
+----- SecondActivity.java -----
+
+package com.example.explicithandling;
+
+import android.os.Bundle;
+import android.widget.TextView;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+public class SecondActivity extends AppCompatActivity {
+
+    TextView tvDetails;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_second);
+
+        tvDetails = findViewById(R.id.tvDetails);
+
+        String name = getIntent().getStringExtra("name");
+        String roll = getIntent().getStringExtra("roll");
+        String course = getIntent().getStringExtra("course");
+
+        tvDetails.setText("Student Details:\n\n"
+                + "Student Name: " + name + "\n"
+                + "Roll No: " + roll + "\n"
+                + "Course: " + course);
+    }
+}
+
+
+----- AndroidManifest.xml (Inside <application>) -----
+
+<activity android:name=".SecondActivity" />

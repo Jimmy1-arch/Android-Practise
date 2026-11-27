@@ -1,0 +1,47 @@
+----- activity_main.xml -----
+
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:id="@+id/mainlayout"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <Button
+        android:id="@+id/btn"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Click Here" />
+
+</LinearLayout>
+
+----- MainActivity.java -----
+
+package com.example.backgroundcolor;
+
+import android.graphics.Color;
+import android.os.Bundle;
+import android.widget.Button;
+import android.widget.LinearLayout;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+public class MainActivity extends AppCompatActivity {
+
+    LinearLayout mainlayout;
+    Button btnchange;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        mainlayout = findViewById(R.id.mainlayout);
+        btnchange = findViewById(R.id.btn);
+
+        btnchange.setOnClickListener(v -> {
+            mainlayout.setBackgroundColor(Color.CYAN);
+        });
+    }
+}
