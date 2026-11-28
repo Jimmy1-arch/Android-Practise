@@ -1,0 +1,215 @@
+// =====================================================
+// FILE 1: res/layout/activity_main.xml
+// =====================================================
+
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="STUDENT REGISTRATION"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:layout_gravity="center"
+            android:layout_marginBottom="20dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Student Name"
+            android:textSize="18sp" />
+
+        <EditText
+            android:id="@+id/etName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Enter Student Name"
+            android:inputType="textPersonName" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Gender"
+            android:textSize="18sp"
+            android:layout_marginTop="15dp" />
+
+        <RadioGroup
+            android:id="@+id/radioGroup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <RadioButton
+                android:id="@+id/rbMale"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Male" />
+
+            <RadioButton
+                android:id="@+id/rbFemale"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Female" />
+
+        </RadioGroup>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Select Course"
+            android:textSize="18sp"
+            android:layout_marginTop="15dp" />
+
+        <CheckBox
+            android:id="@+id/cbJava"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Java" />
+
+        <CheckBox
+            android:id="@+id/cbPython"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Python" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Hosteller"
+            android:textSize="18sp"
+            android:layout_marginTop="15dp" />
+
+        <Switch
+            android:id="@+id/switchHostel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Hosteller / Day Scholar" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Registration Status"
+            android:textSize="18sp"
+            android:layout_marginTop="15dp" />
+
+        <ToggleButton
+            android:id="@+id/toggleStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textOn="Active"
+            android:textOff="Inactive" />
+
+        <Button
+            android:id="@+id/btnRegister"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Register"
+            android:layout_marginTop="25dp" />
+
+    </LinearLayout>
+
+</ScrollView>
+
+
+// =====================================================
+// FILE 2: MainActivity.java
+// =====================================================
+
+package com.example.myapplication;
+
+import android.os.Bundle;
+import android.widget.*;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+public class MainActivity extends AppCompatActivity {
+
+    EditText etName;
+    RadioGroup radioGroup;
+    RadioButton rbMale, rbFemale;
+    CheckBox cbJava, cbPython;
+    Switch switchHostel;
+    ToggleButton toggleStatus;
+    Button btnRegister;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        etName = findViewById(R.id.etName);
+
+        radioGroup = findViewById(R.id.radioGroup);
+        rbMale = findViewById(R.id.rbMale);
+        rbFemale = findViewById(R.id.rbFemale);
+
+        cbJava = findViewById(R.id.cbJava);
+        cbPython = findViewById(R.id.cbPython);
+
+        switchHostel = findViewById(R.id.switchHostel);
+        toggleStatus = findViewById(R.id.toggleStatus);
+
+        btnRegister = findViewById(R.id.btnRegister);
+
+        btnRegister.setOnClickListener(v -> {
+
+            String name = etName.getText().toString();
+
+            String gender = "";
+
+            if (rbMale.isChecked()) {
+                gender = "Male";
+            } else if (rbFemale.isChecked()) {
+                gender = "Female";
+            }
+
+            String course = "";
+
+            if (cbJava.isChecked()) {
+                course = course + "Java ";
+            }
+
+            if (cbPython.isChecked()) {
+                course = course + "Python ";
+            }
+
+            String hostel;
+
+            if (switchHostel.isChecked()) {
+                hostel = "Hosteller";
+            } else {
+                hostel = "Day Scholar";
+            }
+
+            String status;
+
+            if (toggleStatus.isChecked()) {
+                status = "Active";
+            } else {
+                status = "Inactive";
+            }
+
+            String result = "Name: " + name
+                    + "\nGender: " + gender
+                    + "\nCourse: " + course
+                    + "\nHostel: " + hostel
+                    + "\nStatus: " + status;
+
+            Toast.makeText(
+                    MainActivity.this,
+                    result,
+                    Toast.LENGTH_LONG
+            ).show();
+
+        });
+    }
+}
